@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="lofi">
+<html lang="en" data-theme="emerald">
 
 <head>
     <meta charset="UTF-8">
@@ -15,16 +15,35 @@
 
 <body class="min-h-screen flex flex-col bg-base-200 font-sans">
 
-    <nav class="navbar bg-base-100">
+    <nav class="navbar bg-base-100 sticky top-0 z-49 shadow-sm">
         <div class="navbar-start">
             <a href="/" class="btn btn-ghost text-xl">🦅 Chirper</a>
         </div>
         <div class="navbar-end gap-2">
-            <a href="" class="btn btn-ghost">Sign In</a>
-            <a href="" class="btn btn-primary">Sign Up</a>
+            @auth
+            <span class="text-sm"> {{ auth()->user()->name }} </span>
+            <form method="POST" action="/logout" class="inline">
+                @csrf
+                <button type="submit" class="btn btn-outline btn-error btn-sm">
+                    Logout
+                </button>
+            </form>
+            @else
+            <a href="{{ route('login') }}" class="btn btn-ghost btn-sm">Sign In</a>
+            <a href="/register" class="btn btn-primary btn-sm">Sign Up</a>
+            @endauth
         </div>
 
     </nav>
+
+    @if (session('success'))
+    <div class="toast toast-top toast-center z-50">
+        <div class="alert alert-success animate-fade-out">
+            <x-heroicon-s-check-badge class="size-6 text-slate-100" />
+            <span class="font-semibold text-white">{{ session('success') }}</span>
+        </div>
+    </div>
+    @endif
 
     <main class="flex-1 container mx-auto px-4 py-8">
         {{ $slot }}
